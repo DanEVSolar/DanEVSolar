@@ -196,8 +196,8 @@ footer{background:var(--charcoal2);border-top:2px solid var(--lime);padding:36px
         <input type="range" id="usage" min="1500" max="8000" step="100" value="3800" oninput="calc()">
       </div>
       <div class="field">
-        <label>Current unit rate <span class="val" id="v_rate">24p/kWh</span></label>
-        <input type="range" id="rate" min="15" max="40" step="0.5" value="24" oninput="calc()">
+        <label>Current unit rate <span class="val" id="v_rate">32.7p/kWh</span></label>
+        <input type="range" id="rate" min="15" max="45" step="0.1" value="32.7" oninput="calc()">
       </div>
       <div class="field">
         <label>Region / sunlight hours <span class="val" id="v_sun">3.5 hrs</span></label>
@@ -251,8 +251,8 @@ footer{background:var(--charcoal2);border-top:2px solid var(--lime);padding:36px
     <div class="card-title">Export &amp; Self-Use</div>
     <div class="input-grid">
       <div class="field">
-        <label>Export tariff (SEG rate) <span class="val" id="v_exp">15p/kWh</span></label>
-        <input type="range" id="exp" min="5" max="25" step="0.5" value="15" oninput="calc()">
+        <label>Export tariff (SEG rate) <span class="val" id="v_exp">12p/kWh</span></label>
+        <input type="range" id="exp" min="5" max="25" step="0.5" value="12" oninput="calc()">
       </div>
       <div class="field">
         <label>Self-consumption rate <span class="val" id="v_self">55%</span></label>
@@ -306,7 +306,7 @@ footer{background:var(--charcoal2);border-top:2px solid var(--lime);padding:36px
       <div class="breakdown-head">Year-by-year cumulative savings</div>
       <div id="brows"></div>
     </div>
-    <p class="disclaimer">Estimates based on typical UK conditions. Electricity price assumed to rise 3% annually. Panel degradation 0.5%/yr. Battery adds ~15% self-consumption. Results vary with weather, shading, usage patterns and energy prices.</p>
+    <p class="disclaimer">Estimates based on typical UK conditions. Default unit rate is the Ofgem price cap for 1 January–31 March 2027 (32.69p/kWh national average, no VAT on electricity); default export rate is Outgoing Octopus at 12p/kWh. Electricity price assumed to rise 3% annually. Panel degradation 0.5%/yr. Battery adds ~15% self-consumption. Results vary with weather, shading, usage patterns and energy prices.</p>
   </div>
 
 </div>

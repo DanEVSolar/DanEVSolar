@@ -203,10 +203,10 @@ footer{background:var(--charcoal2);border-top:2px solid var(--lime);padding:36px
   <div class="page-header-inner">
     <div class="eyebrow">Member Tools · True Cost of Ownership</div>
     <h1 class="page-title"><span class="ev">Electric</span><br>vs <span class="ice">Petrol</span></h1>
-    <p class="page-sub">The full picture — fuel, insurance, servicing, VED, and purchase price — modelled year by year. See exactly when an EV costs less than petrol, with real May 2026 UK data.</p>
+    <p class="page-sub">The full picture — fuel, insurance, servicing, VED, and purchase price — modelled year by year. See exactly when an EV costs less than petrol, with latest UK data (December 2026).</p>
     <div class="data-badges">
-      <span class="badge">⛽ Petrol 157p/litre</span>
-      <span class="badge">⚡ Electricity 24.67p/kWh</span>
+      <span class="badge">⛽ Petrol 156p/litre</span>
+      <span class="badge">⚡ Electricity 32.69p/kWh</span>
       <span class="badge">🔋 IO Go 8p/kWh overnight</span>
       <span class="badge">📋 VED £195/yr from Apr 2025</span>
     </div>
@@ -244,11 +244,11 @@ footer{background:var(--charcoal2);border-top:2px solid var(--lime);padding:36px
           <input type="range" id="mpkwh" min="2.0" max="5.0" step="0.1" value="3.5" oninput="calc()">
         </div>
         <div class="field">
-          <label>Home charging tariff <span class="val" id="v_evtariff">24.67p</span></label>
+          <label>Home charging tariff <span class="val" id="v_evtariff">32.69p</span></label>
           <select id="evtariff" onchange="calc()">
-            <option value="0.07">Intelligent Octopus Go (8p/kWh)</option>
+            <option value="0.08">Intelligent Octopus Go (8p/kWh)</option>
             <option value="0.12">Agile / Cosy off-peak (~12p/kWh)</option>
-            <option value="0.2467" selected>Standard tariff (24.67p/kWh)</option>
+            <option value="0.3269" selected>Standard tariff (32.69p/kWh)</option>
           </select>
         </div>
         <div class="field">
@@ -290,8 +290,8 @@ footer{background:var(--charcoal2);border-top:2px solid var(--lime);padding:36px
           <input type="range" id="mpg" min="20" max="80" step="1" value="42" oninput="calc()">
         </div>
         <div class="field">
-          <label>Petrol price <span class="val" id="v_petrol">157p/litre</span></label>
-          <input type="range" id="petrol" min="100" max="220" step="1" value="157" oninput="calc()">
+          <label>Petrol price <span class="val" id="v_petrol">156p/litre</span></label>
+          <input type="range" id="petrol" min="100" max="220" step="1" value="156" oninput="calc()">
         </div>
         <div class="field">
           <label>Annual fuel price rise <span class="val" id="v_fuelrise">3%/yr</span></label>
@@ -401,12 +401,12 @@ footer{background:var(--charcoal2);border-top:2px solid var(--lime);padding:36px
       <div class="oct-nudge-icon">⚡</div>
       <div class="oct-nudge-text">
         <strong>Cut your EV charging cost to 8p/kWh with Intelligent Octopus Go</strong>
-        <span>That's a 68% saving vs the 24.67p standard rate. Switch using my referral link and we both get £50 free energy credit — no catch.</span>
+        <span>That's a 76% saving vs the 32.69p standard rate. Switch using my referral link and we both get £50 free energy credit — no catch.</span>
       </div>
       <a href="https://share.octopus.energy/dawn-snail-241" target="_blank" class="btn-oct-sm">Get £50 Free →</a>
     </div>
 
-    <p class="disclaimer">Based on May 2026 UK data. Petrol 157p/litre (PetrolPrices.co.uk, 27 Apr 2026). Standard electricity 24.67p/kWh (Ofgem Q2 2026 price cap). Public rapid charging ~65p/kWh average. VED £195/yr for vehicles registered from April 2025. Net depreciation = purchase price × (1 – residual %). Insurance assumed to rise 4%/yr; servicing 3%/yr. All figures are estimates — actual costs vary by vehicle model, region, driving style and energy prices. CO₂ calculated at UK grid intensity 233g/kWh.</p>
+    <p class="disclaimer">Based on December 2026 UK data. Petrol 156p/litre (RAC Fuel Watch, UK average, end of November 2026: 155.69p). Standard electricity 32.69p/kWh (Ofgem price cap, 1 January–31 March 2027; no VAT on electricity). Public rapid charging ~65p/kWh average. VED £195/yr for vehicles registered from April 2025. Net depreciation = purchase price × (1 – residual %). Insurance assumed to rise 4%/yr; servicing 3%/yr. All figures are estimates — actual costs vary by vehicle model, region, driving style and energy prices. CO₂ calculated at UK grid intensity 233g/kWh.</p>
   </div>
 </div>
 
@@ -427,7 +427,7 @@ const n = id => Number(document.getElementById(id).value);
 const fmt = v => '£' + Math.round(Math.abs(v)).toLocaleString();
 const fmtP = v => v.toFixed(1) + 'p';
 
-const TARIFF_LABELS = {'0.07':'IO Go 7p/kWh','0.12':'Agile ~12p','0.2467':'Standard 24.67p'};
+const TARIFF_LABELS = {'0.08':'IO Go 8p/kWh','0.12':'Agile ~12p','0.3269':'Standard 32.69p'};
 
 function calc() {
   const miles = n('miles'), yrs = n('yrs');

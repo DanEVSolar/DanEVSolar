@@ -436,7 +436,7 @@ footer{background:var(--charcoal2);border-top:2px solid var(--lime);padding:36px
 
     <div class="editor-section-lbl">Tariff</div>
     <div class="editor-grid" id="editorTariffGrid"></div>
-    <div class="editor-note">Historical Flexible, Intelligent Octopus Go and export (Outgoing) rates are looked up automatically for each month below and filled in when you set the year/month — only for months from Jan 2022 onwards, and only into fields you haven't already filled in yourself.</div>
+    <div class="editor-note">Historical Flexible, Intelligent Octopus Go and export (Outgoing) rates are looked up automatically for each month below and filled in when you set the year/month — only for months from Jan 2022 to Mar 2027 (latest Ofgem price cap), and only into fields you haven't already filled in yourself.</div>
 
     <div class="editor-section-lbl" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
       <span>Monthly figures (kWh, £ pence rates)</span>
@@ -505,6 +505,10 @@ const RATE_HISTORY = [
   {year:2026,month:1,flex:27.0,iog:9.0, outgoing:15 },{year:2026,month:2,flex:27.0,iog:9.0, outgoing:15 },{year:2026,month:3,flex:27.0,iog:9.0, outgoing:12 },
   {year:2026,month:4,flex:24.7,iog:5.49, outgoing:12 },{year:2026,month:5,flex:24.7,iog:7.5, outgoing:12 },{year:2026,month:6,flex:24.7,iog:7.5, outgoing:12 },
   {year:2026,month:7,flex:26.38,iog:8.0, outgoing:12 },{year:2026,month:8,flex:26.38,iog:8.0, outgoing:12 },{year:2026,month:9,flex:26.38,iog:8.0, outgoing:12 },
+  // Oct-Dec 2026: Ofgem cap 26.32p/kWh, 54.83p/day (no VAT on electricity). iog carried forward from Q3 - check against your bill.
+  {year:2026,month:10,flex:26.32,iog:8.0, outgoing:12, standingFlex:54.83, standingIOG:54.83 },{year:2026,month:11,flex:26.32,iog:8.0, outgoing:12, standingFlex:54.83, standingIOG:54.83 },{year:2026,month:12,flex:26.32,iog:8.0, outgoing:12, standingFlex:54.83, standingIOG:54.83 },
+  // Jan-Mar 2027: Ofgem cap 32.69p/kWh, 54.77p/day. iog carried forward (Octopus had not yet published its Jan 2027 smart-tariff rates) - provisional.
+  {year:2027,month:1,flex:32.69,iog:8.0, outgoing:12, standingFlex:54.77, standingIOG:54.77 },{year:2027,month:2,flex:32.69,iog:8.0, outgoing:12, standingFlex:54.77, standingIOG:54.77 },{year:2027,month:3,flex:32.69,iog:8.0, outgoing:12, standingFlex:54.77, standingIOG:54.77 },
 ];
 
 // Resolve the correct rate for a given month: per-month stored value → historical lookup → system default → 0
